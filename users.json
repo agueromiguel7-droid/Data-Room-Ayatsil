@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-04 23:00:13 UTC",
+  "users": [
+    {
+      "username": "admin",
+      "full_name": "Administrador del Sistema",
+      "role": "admin",
+      "active": true,
+      "password_hash": "pbkdf2_sha256$260000$fc35c7730cc5a38427f0bfc9a354f10f$5b1269e8a73e27eb3ed5fb139efbd81bc12f2cadb0f6e693f8d00aa0c83e0621",
+      "created_at": "2026-12-04 23:00:11 UTC",
+      "updated_at": "2026-12-04 23:00:11 UTC"
+    },
+    {
+      "username": "LFernandez",
+      "full_name": "L. Fernandez",
+      "role": "user",
+      "active": true,
+      "password_hash": "pbkdf2_sha256$260000$aed766f00a45114aee0d3414850c4e27$35e9fba143d63bbab8ba93819638bf2077ef1f04c6877d472f853bed8788cfd9",
+      "created_at": "2026-12-04 23:00:13 UTC",
+      "updated_at": "2026-12-04 23:00:13 UTC"
+    },
+    {
+      "username": "Mleccese",
+      "full_name": "M. Leccese",
+      "role": "user",
+      "active": true,
+      "password_hash": "pbkdf2_sha256$260000$00f3433c2af5142d4fe37b17f81567f1$1cba2e9294d21fc25c9d79b76655c35e4899dc351e067f127663c5b03318c34e",
+      "created_at": "2026-12-04 23:00:13 UTC",
+      "updated_at": "2026-12-04 23:00:13 UTC"
+    },
+    {
+      "username": "Myanez",
+      "full_name": "M. Yanez",
+      "role": "user",
+      "active": true,
+      "password_hash": "pbkdf2_sha256$260000$2f604338e6ed653ce75a4993eacf65eb$cbecf328c671d5746294729c82803e5ab8a64d7e375fe4cf4c3ec82858c215ee",
+      "created_at": "2026-12-04 23:00:13 UTC",
+      "updated_at": "2026-12-04 23:00:13 UTC"
+    },
+    {
+      "username": "AFernandez",
+      "full_name": "A. Fernandez",
+      "role": "user",
+      "active": true,
+      "password_hash": "pbkdf2_sha256$260000$9793415a57bc4e30aaba65ac24c2667b$dfc3035275306250bd6462bdfa07d0dee902fa2dfce9cd61a68ddcdef3107c67",
+      "created_at": "2026-12-04 23:00:13 UTC",
+      "updated_at": "2026-12-04 23:00:13 UTC"
+    },
+    {
+      "username": "JFarinas",
+      "full_name": "J. Farinas",
+      "role": "user",
+      "active": true,
+      "password_hash": "pbkdf2_sha256$260000$603efa0a662e815ce5f2a05f858b779b$198a40b3290b5e75932ee17a972c05ff7d855c119373955d2c7994b231d69580",
+      "created_at": "2026-12-04 23:00:13 UTC",
+      "updated_at": "2026-12-04 23:00:13 UTC"
+    },
+    {
+      "username": "cliente_SMR2",
+      "full_name": "Cliente SMR 2",
+      "role": "user",
+      "active": true,
+      "password_hash": "pbkdf2_sha256$260000$90bdedcc8b52a5b59cdb105b944a9f55$0746d755c7b17920f3a768b78620082c8c209b81c69ca58e6dbb2fef51001654",
+      "created_at": "2026-12-04 23:00:13 UTC",
+      "updated_at": "2026-12-04 23:00:13 UTC"
+    },
+    {
+      "username": "cliente_SMR1",
+      "full_name": "Cliente SMR 1",
+      "role": "user",
+      "active": true,
+      "password_hash": "pbkdf2_sha256$260000$cc3962a5c0689f5dd9b1fd092a5ac3ea$2fb3e9d12c4c52b23fb4ecf8bab215974aced76a0d05585f48e6e70e197769dd",
+      "created_at": "2026-12-04 23:00:13 UTC",
+      "updated_at": "2026-12-04 23:00:13 UTC"
+    }
+  ]
+}

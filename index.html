@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ayatsil Viewer - Plan de Explotación y Análisis Técnico</title>
+  
+  <!-- Google Fonts & RemixIcon -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+  <!-- Leaflet GIS Map CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <!-- Application Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Chart.js & Leaflet JS Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+
+  <!-- Top Executive Header -->
+  <header class="top-header">
+    <div class="brand-section">
+      <img src="mi_logo.png" alt="Company Logo" class="brand-logo" id="headerLogo">
+      <div class="app-title-group">
+        <h1>AYATSIL VIEWER</h1>
+        <p data-i18n="app_subtitle">Plan de Explotación & Evaluación Técnica Integrada</p>
+      </div>
+    </div>
+    
+    <div class="header-meta">
+      <button id="langToggleBtn" class="filter-select lang-toggle-btn" onclick="I18N.toggleLanguage()" style="cursor: pointer; display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.18); color: #ffffff; border: 1px solid rgba(255,255,255,0.4); font-weight: 700; padding: 6px 12px; border-radius: 6px; backdrop-filter: blur(4px); transition: all 0.2s ease;" title="Cambiar idioma a Inglés / Switch to English">
+        <i class="ri-global-line" style="font-size: 16px; color: #38bdf8;"></i> <span id="langToggleText">EN | English</span>
+      </button>
+      <div class="field-badge">
+        <span class="status-dot"></span>
+        <span class="field-badge-text" data-i18n="field_badge">ACTIVO KU-MALOOB-ZAAP | RMNE</span>
+      </div>
+      <a href="Pronostico_Ayatsil_2027_2062.html" target="_blank" class="filter-select" style="cursor: pointer; display: flex; align-items: center; gap: 6px; background: linear-gradient(135deg, #0284c7, #0369a1); color: #fff; text-decoration: none; border-color: #38bdf8;">
+        <i class="ri-funds-line"></i> <span data-i18n="btn_open_forecast">Abrir Pronóstico 2027-2062</span>
+      </a>
+      <button class="filter-select" style="cursor: pointer; display: flex; align-items: center; gap: 6px;" onclick="App.exportTableToCSV('wellsTable', 'Ayatsil_Pozos_Produccion.csv')">
+        <i class="ri-download-cloud-2-line"></i> <span data-i18n="btn_export_csv">Exportar Datos CSV</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Global KPI Executive Ribbon -->
+  <section class="kpi-ribbon">
+    <div class="kpi-card">
+      <div class="kpi-label" data-i18n="stooip_label">Volumen Original (STOOIP)</div>
+      <div class="kpi-value">4,452 <span style="font-size: 14px; font-weight: normal;">MMbbl</span></div>
+      <div class="kpi-subtext"><i class="ri-database-2-line"></i> <span data-i18n="stooip_subtext">Escenario P50 (BKS)</span></div>
+    </div>
+
+    <div class="kpi-card cyan-accent">
+      <div class="kpi-label" data-i18n="reserves_label">Reservas 2P (01/2026)</div>
+      <div class="kpi-value">928.1 <span style="font-size: 14px; font-weight: normal;">MMbbl</span></div>
+      <div class="kpi-subtext"><i class="ri-verified-badge-line"></i> <span data-i18n="reserves_subtext">Certificado CNH</span></div>
+    </div>
+
+    <div class="kpi-card emerald-accent">
+      <div class="kpi-label" data-i18n="oil_prod_label">Producción Aceite (Qo)</div>
+      <div class="kpi-value">119.0 <span style="font-size: 14px; font-weight: normal;">Mbd</span></div>
+      <div class="kpi-subtext"><i class="ri-arrow-up-line"></i> <span data-i18n="oil_prod_subtext">59 Pozos (45 Operando) – SIVOP</span></div>
+    </div>
+
+    <div class="kpi-card amber-accent">
+      <div class="kpi-label" data-i18n="water_inj_label">Inyección Agua Target</div>
+      <div class="kpi-value">175.0 <span style="font-size: 14px; font-weight: normal;">Mbd</span></div>
+      <div class="kpi-subtext"><i class="ri-water-flash-line"></i> <span data-i18n="water_inj_subtext">Proyecto EOR Fases I-II</span></div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-label" data-i18n="polygon_label">Polígono A-0032-2M</div>
+      <div class="kpi-value">36 <span style="font-size: 14px; font-weight: normal;" data-i18n="kpi_vertices">Vértices</span></div>
+      <div class="kpi-subtext"><i class="ri-map-pin-line"></i> <span data-i18n="polygon_subtext">Coordenadas Oficiales</span></div>
+    </div>
+  </section>
+
+  <!-- Navigation Module Tabs -->
+  <nav class="nav-tabs-container">
+    <div class="nav-tabs">
+      <button class="nav-tab-btn active" data-module="overview" data-i18n="tab_overview"><i class="ri-dashboard-line"></i> Resumen Ejecutivo</button>
+      
+      <button class="nav-tab-btn" data-module="production" data-i18n="tab_production"><i class="ri-line-chart-line"></i> Producción por Pozo</button>
+      <button class="nav-tab-btn" data-module="productivity" data-i18n="tab_productivity"><i class="ri-cpu-line"></i> Productividad & BEC</button>
+      <button class="nav-tab-btn" data-module="reliability" data-i18n="tab_reliability"><i class="ri-shield-check-line"></i> Confiabilidad & Mantenibilidad BEC</button>
+      <button class="nav-tab-btn" data-module="facilities" data-i18n="tab_facilities"><i class="ri-building-4-line"></i> Instalaciones Superficie</button>
+      <button class="nav-tab-btn" data-module="map" data-i18n="tab_map"><i class="ri-map-pin-2-line"></i> Mapa de Pozos & Polígono</button>
+      <button class="nav-tab-btn" data-module="geosciences" data-i18n="tab_geosciences"><i class="ri-earth-line"></i> Geociencias</button>
+      <button class="nav-tab-btn" data-module="reservoir" data-i18n="tab_reservoir"><i class="ri-bubble-chart-line"></i> Yacimientos & PVT</button>
+      <button class="nav-tab-btn" data-module="interventions" data-i18n="tab_interventions"><i class="ri-tools-line"></i> Intervención a Pozos</button>
+      <button class="nav-tab-btn" data-module="regulatory" data-i18n="tab_regulatory"><i class="ri-file-shield-2-line"></i> Regulatorio & CNH</button>
+      <button class="nav-tab-btn" data-module="commercial" data-i18n="tab_commercial"><i class="ri-coins-line"></i> Económico & Comercial</button>
+      <button class="nav-tab-btn" data-module="safety" data-i18n="tab_safety"><i class="ri-shield-cross-line"></i> Seguridad (SSPA)</button>
+      <button class="nav-tab-btn" data-module="eor" data-i18n="tab_eor"><i class="ri-water-percent-line"></i> Recuperación Mejorada</button>
+    </div>
+  </nav>
+
+  <!-- Main View Container -->
+  <main class="main-container">
+
+    <!-- 1. MODULE: OVERVIEW -->
+    <section class="module-section active" id="module-overview">
+      <div class="module-header">
+        <div>
+          <h2 data-i18n="overview_title">Resumen Ejecutivo - Campo Ayatsil</h2>
+          <div class="module-subtitle" data-i18n="overview_subtitle">Visión general del activo de producción, infraestructura estratégica y reservas.</div>
+        </div>
+      </div>
+
+      <div class="grid-2col">
+        <div class="panel-card">
+          <div class="panel-title">
+            <span><i class="ri-pulse-line"></i> <span data-i18n="chart_hist_prod_title">Comportamiento Histórico de Producción</span></span>
+            <span style="font-family: var(--font-mono); font-size: 11px; color: var(--color-secondary);">Qo & Qw (2016-2028)</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="chartProductionDecline"></canvas>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-title">
+            <span><i class="ri-pie-chart-box-line"></i> <span data-i18n="chart_plat_dist_title">Distribución de Producción por Plataforma</span></span>
+            <span style="font-family: var(--font-mono); font-size: 11px; color: var(--color-secondary);" data-i18n="chart_daily_rate_mbd">Gasto Diario (Mbd)</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="chartPlatformProd"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-title">
+          <span><i class="ri-list-check-3"></i> <span data-i18n="op_summary_title">Resumen Operativo de Plataformas y Pozos</span></span>
+        </div>
+        <div class="table-responsive">
+          <table class="tech-table">
+            <thead>
+              <tr>
+                <th data-i18n="th_platform">Plataforma</th>
+                <th data-i18n="th_structure_type">Tipo de Estructura</th>
+                <th data-i18n="th_status">Estado</th>
+                <th class="num" data-i18n="th_total_slots">Slots Totales</th>
+                <th class="num" data-i18n="th_active_wells">Pozos Activos</th>
+                <th class="num" data-i18n="th_qo_prod">Producción Qo (Mbd)</th>
+                <th data-i18n="th_lift_system">Sistema de Levantamiento</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-weight: 700;">PP-Ayatsil-A</td>
+                <td>Octápoda de Producción</td>
+                <td><span class="badge badge-success">Operativa</span></td>
+                <td class="num">24</td>
+                <td class="num">20</td>
+                <td class="num">21.2</td>
+                <td>BEC (ESP) + Squeeze</td>
+              </tr>
+              <tr>
+                <td style="font-weight: 700;">PP-Ayatsil-B</td>
+                <td>Octápoda de Producción</td>
+                <td><span class="badge badge-success">Operativa</span></td>
+                <td class="num">24</td>
+                <td class="num">17</td>
+                <td class="num">18.6</td>
+                <td>BEC (ESP) + Squeeze</td>
+              </tr>
+              <tr>
+                <td style="font-weight: 700;">PP-Ayatsil-C</td>
+                <td>Octápoda de Producción</td>
+                <td><span class="badge badge-success">Operativa</span></td>
+                <td class="num">24</td>
+                <td class="num">19</td>
+                <td class="num">14.8</td>
+                <td>BEC (ESP) + Squeeze</td>
+              </tr>
+              <tr>
+                <td style="font-weight: 700;">PP-Ayatsil-D</td>
+                <td>Octápoda de Producción</td>
+                <td><span class="badge badge-success">Operativa</span></td>
+                <td class="num">24</td>
+                <td class="num">17</td>
+                <td class="num">13.8</td>
+                <td>BEC (ESP) + Squeeze</td>
+              </tr>
+              <tr>
+                <td style="font-weight: 700;">PP-Ayatsil-E</td>
+                <td>Proyectada (Reasignación)</td>
+                <td><span class="badge badge-info">En Desarrollo</span></td>
+                <td class="num">12</td>
+                <td class="num">6</td>
+                <td class="num">8.5</td>
+                <td>BEC (ESP)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MODULE: PRODUCTIVITY & BEC (EXPANDED WITH TAXONOMY, START YEAR STATS & VENDOR ANALYTICS) -->
+    <section class="module-section" id="module-productivity">
+      <div class="module-header">
+        <div>
+          <h2 data-i18n="bec_title">Productividad de Pozos, Análisis de Fallas BEC & Evaluación de Fabricantes</h2>
+          <div class="module-subtitle" data-i18n="bec_subtitle">Taxonomía completa de causa raíz, estadísticas por año de inicio (P10, P50, P90, Mean), histogramas y desempeño por proveedor ESP.</div>
+        </div>
+      </div>
+
+      <!-- Root Cause Taxonomy & Vendor Benchmarking Row -->
+      <div class="grid-2col" style="margin-bottom: 24px;">
+        <div class="panel-card">
+          <div class="panel-title">
+            <span><i class="ri-pie-chart-2-line"></i> <span data-i18n="bec_card_root_cause">Distribución Causa Raíz de Fallas (163 Eventos)</span></span>
+            <span style="font-family: var(--font-mono); font-size: 11px; color: var(--color-secondary);" data-i18n="bec_root_cause_sub">Categorización Técnica Pemex / CNH</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="chartBecFailures"></canvas>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-title">
+            <span><i class="ri-award-line"></i> <span data-i18n="bec_card_vendors">Benchmarking por Proveedor de Sistemas BEC</span></span>
+            <span style="font-family: var(--font-mono); font-size: 11px; color: var(--color-secondary);" data-i18n="bec_vendor_sub">MTBF &amp; Tasa de Falla Relativa</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="chartBecVendors"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Statistics & Probabilistic Frequency Histograms Panel -->
+      <div class="panel-card" style="margin-bottom: 24px;">
+        <div class="panel-title" style="flex-wrap: wrap; gap: 12px;">
+          <span><i class="ri-bar-chart-grouped-line"></i> <span data-i18n="bec_card_histogram_title">Distribución Probabilística de Tiempos Operativos &amp; Fallas</span></span>
+
+          <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <label class="filter-label" for="selectBecStartYear" style="font-weight: 700; color: var(--color-primary);" data-i18n="bec_lbl_start_year">Año Inicio Corrida ≥:</label>
+              <select id="selectBecStartYear" class="filter-select" style="font-weight: 700; border-color: var(--color-primary);" onchange="App.onBecFiltersChange()">
+                <option value="2015">2015</option>
+                <option value="2016">2016</option>
+                <option value="2017" selected>2017</option>
+                <option value="2018">2018</option>
+                <option value="2019">2019</option>
+                <option value="2020">2020</option>
+                <option value="2021">2021</option>
+                <option value="2022">2022</option>
+                <option value="2023">2023</option>
+                <option value="2024">2024</option>
+                <option value="2025">2025</option>
+              </select>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <label class="filter-label" for="selectBecVendor" style="font-weight: 700; color: var(--color-primary);" data-i18n="bec_lbl_vendor">Fabricante ESP:</label>
+              <select id="selectBecVendor" class="filter-select" style="font-weight: 700; border-color: var(--color-primary);" onchange="App.onBecFiltersChange()">
+                <option value="ALL" selected data-i18n="opt_all_vendors_field">Todos los Fabricantes (Campo Total)</option>
+                <option value="Schlumberger">Schlumberger (SLB / REDA)</option>
+                <option value="Baker Hughes">Baker Hughes (BKH / Centrilift)</option>
+                <option value="Alkorayef">Alkhorayef (ALK / ALKF)</option>
+              </select>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <label class="filter-label" for="selectBecMetric" style="font-weight: 700; color: var(--color-primary);" data-i18n="bec_lbl_metric">Métrica Analizada:</label>
+              <select id="selectBecMetric" class="filter-select" style="font-weight: 700; border-color: var(--color-primary);" onchange="App.onBecFiltersChange()">
+                <option value="uptime" selected data-i18n="opt_metric_uptime">Tiempo Operativo (Uptime - meses)</option>
+                <option value="downtime" data-i18n="opt_metric_downtime">Tiempo Fuera de Servicio (Downtime - meses)</option>
+                <option value="avail" data-i18n="opt_metric_avail">Disponibilidad del Sistema (Availability - %)</option>
+                <option value="tbf" data-i18n="opt_metric_tbf">Tiempo Entre Fallas (TBF / MTBF - meses)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-responsive" style="margin-bottom: 20px;">
+          <table class="tech-table" id="tableBecStartYearStats">
+            <thead>
+              <tr>
+                <th style="font-size: 13px;" data-i18n="th_eval_metric">Métrica Evaluada</th>
+                <th class="num" style="font-size: 13px;">n</th>
+                <th class="num" style="font-size: 13px;" data-i18n="th_p10">P10</th>
+                <th class="num" style="font-size: 13px;" data-i18n="th_p50">P50</th>
+                <th class="num" style="font-size: 13px;" data-i18n="th_p90">P90</th>
+                <th class="num" style="font-size: 13px;" data-i18n="th_mean">Media</th>
+                <th class="num" style="font-size: 13px;" data-i18n="th_std_dev_col">Desviación Estándar (σ)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-weight: 700; font-family: var(--font-headline); font-size: 14px;"><span data-i18n="bec_row_uptime">Tiempo Operativo (Uptime - Meses)</span></td>
+                <td class="num" style="font-size: 13px; color: var(--color-secondary);" id="statUptimeN">149</td>
+                <td class="num" style="font-size: 15px; font-weight: 600;" id="statUptimeP10">2.8</td>
+                <td class="num" style="font-size: 15px; font-weight: 700; color: var(--color-primary);" id="statUptimeP50">13.6</td>
+                <td class="num" style="font-size: 15px; font-weight: 600;" id="statUptimeP90">26.1</td>
+                <td class="num" style="font-size: 15px; font-weight: 700; color: var(--color-secondary);" id="statUptimeMean">13.7</td>
+                <td class="num" style="font-size: 15px; font-weight: 600; color: var(--color-secondary);" id="statUptimeStd">9.0</td>
+              </tr>
+              <tr>
+                <td style="font-weight: 700; font-family: var(--font-headline); font-size: 14px;"><span data-i18n="bec_row_downtime">Tiempo Fuera de Servicio (Downtime - Meses)</span></td>
+                <td class="num" style="font-size: 13px; color: var(--color-secondary);" id="statDowntimeN">93</td>
+                <td class="num" style="font-size: 15px; font-weight: 600;" id="statDowntimeP10">0.76</td>
+                <td class="num" style="font-size: 15px; font-weight: 700; color: var(--color-error);" id="statDowntimeP50">1.38</td>
+                <td class="num" style="font-size: 15px; font-weight: 600;" id="statDowntimeP90">3.62</td>
+                <td class="num" style="font-size: 15px; font-weight: 700; color: var(--color-error);" id="statDowntimeMean">1.74</td>
+                <td class="num" style="font-size: 15px; font-weight: 600; color: var(--color-error);" id="statDowntimeStd">1.08</td>
+              </tr>
+              <tr>
+                <td style="font-weight: 700; font-family: var(--font-headline); font-size: 14px;"><span data-i18n="bec_row_avail">Disponibilidad del Sistema (%)</span></td>
+                <td class="num" style="font-size: 13px; color: var(--color-secondary);" id="statAvailN">93</td>
+                <td class="num" style="font-size: 15px; font-weight: 600;" id="statAvailP10">61.16%</td>
+                <td class="num" style="font-size: 15px; font-weight: 700; color: #137333;" id="statAvailP50">87.14%</td>
+                <td class="num" style="font-size: 15px; font-weight: 600;" id="statAvailP90">95.07%</td>
+                <td class="num" style="font-size: 15px; font-weight: 700; color: #137333;" id="statAvailMean">81.84%</td>
+                <td class="num" style="font-size: 15px; font-weight: 600; color: #137333;" id="statAvailStd">15.36%</td>
+              </tr>
+              <tr>
+                <td style="font-weight: 700; font-family: var(--font-headline); font-size: 14px;"><span data-i18n="bec_row_tbf">Tiempo Entre Fallas (TBF / MTBF - Meses)</span></td>
+                <td class="num" style="font-size: 13px; color: var(--color-secondary);" id="statTbfN">93</td>
+                <td class="num" style="font-size: 15px; font-weight: 600;" id="statTbfP10">4.8</td>
+                <td class="num" style="font-size: 15px; font-weight: 700; color: #00687b;" id="statTbfP50">12.4</td>
+                <td class="num" style="font-size: 15px; font-weight: 600;" id="statTbfP90">24.5</td>
+                <td class="num" style="font-size: 15px; font-weight: 700; color: var(--color-primary);" id="statTbfMean">13.8</td>
+                <td class="num" style="font-size: 15px; font-weight: 600; color: var(--color-secondary);" id="statTbfStd">8.3</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="becCensoredNote" style="display: none; margin-bottom: 10px; padding: 10px 14px; border-left: 4px solid #f59e0b; background: rgba(245, 158, 11, 0.08); font-size: 12.5px; line-height: 1.5; color: var(--color-on-surface-variant); border-radius: 4px;"></div>
+        <div style="margin-bottom: 14px; font-size: 12px; line-height: 1.55; color: var(--color-on-surface-variant);" data-i18n="bec_method_note">
+          <strong>Metodología y fuente:</strong> TTF = fecha de salida − fecha de arranque; TTR = arranque del equipo siguiente − salida (0–365 d); TBF = TTF + TTR; Disponibilidad = TTF/(TTF+TTR).
+          Percentiles con interpolación lineal (PERCENTIL.INC) y σ muestral. Fuente: PEMEX, <em>Análisis de desempeño sistema BEC (mayo 2026)</em>, láminas 6–23; trazabilidad evento por evento en <em>Soporte_Fuentes_TTF_TTR_BEC_Ayatsil.xlsx</em>.
+        </div>
+
+        <div class="chart-container" style="height: 350px;">
+          <canvas id="chartBecHistogram"></canvas>
+        </div>
+      </div>
+
+      <!-- Vendor Hierarchy & Ranking Panel -->
+      <div class="panel-card" style="margin-bottom: 24px;">
+        <div class="panel-title">
+          <span><i class="ri-medal-line"></i> <span data-i18n="bec_card_ranking_title">Ranking de Fabricantes BEC</span></span>
+          <span style="font-family: var(--font-mono); font-size: 11px; color: var(--color-secondary);" data-i18n="bec_ranking_sub">Orden por Disponibilidad Promedio por Corrida</span>
+        </div>
+
+        <div class="table-responsive">
+          <table class="tech-table" id="tableBecVendorRanking">
+            <thead>
+              <tr>
+                <th style="text-align: center;" data-i18n="th_rank">Jerarquía</th>
+                <th data-i18n="th_vendor_name">Fabricante / Proveedor ESP</th>
+                <th class="num" data-i18n="th_eval_systems">Equipos Evaluados</th>
+                <th class="num" data-i18n="th_avg_avail">Disponibilidad Promedio (%)</th>
+                <th class="num" data-i18n="th_med_avail">Disponibilidad Mediana (P50)</th>
+                <th class="num" data-i18n="th_hist_mtbf">MTBF Histórico (Meses)</th>
+                <th class="num" data-i18n="th_avg_uptime">Run Life Promedio (Meses)</th>
+                <th data-i18n="th_perf_rating">Clasificación de Desempeño</th>
+              </tr>
+            </thead>
+            <tbody id="becVendorRankingTableBody">
+              <!-- Dynamically rendered -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Vendor Benchmarking Table -->
+      <div class="panel-card" style="margin-bottom: 24px;">
+        <div class="panel-title">
+          <span><i class="ri-shield-user-line"></i> <span data-i18n="bec_card_vendors_eval_title">Evaluación Consolidada de Fabricantes</span></span>
+        </div>
+        <div class="table-responsive">
+          <table class="tech-table">
+            <thead>
+              <tr>
+                <th data-i18n="th_vendor_short">Fabricante / Proveedor</th>
+                <th class="num" data-i18n="th_eval_systems">Equipos Evaluados</th>
+                <th class="num" data-i18n="th_hist_mtbf">MTBF (Meses)</th>
+                <th class="num" data-i18n="th_failure_rate">Tasa Falla (%/mes)</th>
+                <th class="num" data-i18n="th_agg_avail">Disponibilidad Agregada</th>
+                <th data-i18n="th_main_cause_short">Modo de Falla Dominante</th>
+                <th data-i18n="th_rating_short">Calificación</th>
+              </tr>
+            </thead>
+            <tbody id="becConsolidatedVendorEvalBody">
+              <!-- Dynamically rendered by App.renderBecVendorRanking() -->
+            </tbody>
+          </table>
+        </div>
+        <div style="margin-top: 12px; font-size: 12px; line-height: 1.55; color: var(--color-on-surface-variant);" data-i18n="bec_brand_source_note">
+          <strong>Fuente de asignación de marca:</strong> color de barra de las gráficas por compañía (PEMEX, <em>Análisis de desempeño sistema BEC</em>, láminas 8/13/18/23), validado 16/16 contra la bitácora de recomendaciones 2022 (<em>Estado actual BEC Ayastil_2026.pptx</em>, lámina 38).
+          Solo se registran tres fabricantes: <strong>Schlumberger (SLB)</strong>, <strong>Baker Hughes (BKH)</strong> y <strong>Alkhorayef (ALK)</strong>.
+          Alkhorayef opera en el campo desde dic-2021: 9 corridas falladas (2022–2026) y 5 equipos en operación al corte.
+          Para los equipos en operación prevalece la compañía escrita en <em>Estado actual BEC</em> (láminas 8-9); en 7 pozos difiere del color de la gráfica (A-4, A-452, A-456, A-287, A-462, A-177, A-197).
+        </div>
+      </div>
+
+      <!-- Panel: Failure forecast of the equipment currently installed -->
+      <div class="panel-card" style="margin-bottom: 24px;">
+        <div class="panel-title" style="flex-wrap: wrap; gap: 12px;">
+          <span><i class="ri-alarm-warning-line" style="color: #d97706;"></i> <span data-i18n="bec_card_failure_forecast">Pronóstico Probabilístico de Falla del Equipo BEC Actual por Pozo</span></span>
+
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <label class="filter-label" for="selectBecFailureYear" style="font-weight: 700; color: var(--color-primary);" data-i18n="bec_lbl_est_failure_year">Año Estimado de Falla:</label>
+            <select id="selectBecFailureYear" class="filter-select" style="font-weight: 700; border-color: var(--color-primary);" onchange="App.renderBecFailureForecastTable()">
+              <option value="ALL" data-i18n="all_years">Todos los Años</option>
+              <option value="2026" data-i18n="year_2026">Año 2026</option>
+              <option value="2027" data-i18n="year_2027">Año 2027</option>
+              <option value="2028" data-i18n="year_2028_plus">Año 2028 o posterior</option>
+            </select>
+            <button class="filter-select" style="cursor: pointer;" onclick="App.exportTableToCSV('tableBecFailureForecast', 'Pronostico_Falla_Equipo_BEC_Actual.csv')">
+              <i class="ri-download-line"></i> <span data-i18n="btn_export_csv">Exportar CSV</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="tech-table" id="tableBecFailureForecast">
+            <thead>
+              <tr>
+                <th data-i18n="th_well">Pozo</th>
+                <th data-i18n="th_platform">Plataforma</th>
+                <th data-i18n="th_status">Estado</th>
+                <th data-i18n="th_esp_vendor">Fabricante ESP</th>
+                <th class="num" data-i18n="th_install_date">Fecha Instalación</th>
+                <th class="num" data-i18n="th_age_months">Edad al Corte (meses)</th>
+                <th class="num" data-i18n="th_residual_p50">Vida Residual P50 (meses)</th>
+                <th class="num" data-i18n="th_pf12">P(falla ≤ 12 meses)</th>
+                <th class="num" data-i18n="th_fail_date_p50">Fecha Estimada de Falla (P50)</th>
+                <th class="num" data-i18n="th_fail_window">Ventana P10 – P90</th>
+                <th data-i18n="bec_risk_plan">Nivel de Riesgo &amp; Plan</th>
+              </tr>
+            </thead>
+            <tbody id="becFailureForecastTableBody">
+              <!-- Dynamically rendered by App.renderBecFailureForecastTable() -->
+            </tbody>
+          </table>
+        </div>
+        <div style="margin-top: 12px; font-size: 12px; line-height: 1.55; color: var(--color-on-surface-variant);" data-i18n="bec_forecast_note">
+          <strong>Método:</strong> vida residual condicional del equipo instalado, dada su edad al 30-jun-2026 (fecha y compañía de <em>Estado actual BEC</em>, láminas 8-9), con el modelo de TTF ajustado a las fallas reales por fabricante:
+          SLB Weibull (β = 1.542, η = 14.35 meses), BKH Weibull (β = 1.439, η = 15.93), ALK Lognormal (μ = 2.202, σ = 0.565); campo Weibull (β = 1.489, η = 15.11).
+          β &gt; 1 indica desgaste (tasa de falla creciente con la edad). El nivel de riesgo se asigna por la probabilidad condicional de falla en los próximos 12 meses (≥ 85% alta; 70–85% media; &lt; 70% seguimiento). Es una estimación estadística de apoyo a la planeación de equipos, no un diagnóstico del pozo.
+        </div>
+      </div>
+
+      <!-- Actionable Engineering Improvement Opportunities -->
+      <div class="panel-card" style="margin-bottom: 24px;">
+        <div class="panel-title">
+          <span><i class="ri-lightbulb-line"></i> <span data-i18n="bec_card_opp_title">Oportunidades de Optimización BEC</span></span>
+        </div>
+        <div style="font-size: 13px; line-height: 1.6; color: var(--color-on-surface-variant);">
+          <ul style="padding-left: 18px; display: flex; flex-direction: column; gap: 10px;">
+            <li><strong data-i18n="bec_opt_failmode_title">Fallas eléctricas (72% de las 163 salidas):</strong> <span data-i18n="bec_opt_failmode">Priorizar la confiabilidad del sistema eléctrico de fondo (empalmes en cápsula, penetrador, cable MLE y motor); son el modo dominante en los tres fabricantes.</span></li>
+            <li><strong data-i18n="bec_opt_connector_title">Rediseño de Empalmes en Cápsula (43% de fallas):</strong> <span data-i18n="bec_opt_connector">Migración obligatoria a conectores con doble sellado fluoropolímero y pruebas de barrera dieléctrica a 5 kV previa bajada.</span></li>
+            <li><strong data-i18n="bec_opt_mle_title">Reforzamiento de Cables MLE (22% de fallas):</strong> <span data-i18n="bec_opt_mle">Especificar armadura continua Monel/Inconel 625 con barrera de plomo anti-H2S.</span></li>
+            <li><strong data-i18n="bec_opt_ttr_title">Reducción del tiempo fuera de operación (TTR P50 = 1.4 meses, P90 = 3.6 meses):</strong> <span data-i18n="bec_opt_ttr">Inventario de equipos de respaldo y programación anticipada del equipo de reparación para los pozos con fecha estimada de falla en el corto plazo (ver pronóstico).</span></li>
+            <li><strong data-i18n="bec_opt_scale_title">Optimización de Tratamientos Squeeze Anti-Incrustantes:</strong> <span data-i18n="bec_opt_scale">Inyección dosificada de polímeros fosfonados en pozos de alto corte de agua (BSW &gt; 15%).</span></li>
+            <li><strong data-i18n="bec_opt_vfd_title">Monitoreo de Frecuencia Operativa (45–52 Hz):</strong> <span data-i18n="bec_opt_vfd">Evitar sobrecorrientes en variadores VDF mediante algoritmos de control de torque adaptativo según la viscosidad del crudo (10.3° API).</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Master Technical Table: ESP equipment per well -->
+      <div class="panel-card" style="margin-bottom: 24px;">
+        <div class="panel-title" style="flex-wrap: wrap; gap: 12px;">
+          <span><i class="ri-list-settings-line"></i> <span data-i18n="bec_card_master_inventory_title">Inventario Técnico de Bombas BEC por Pozo</span></span>
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <select id="filterBecMasterPlatform" class="filter-select" onchange="App.filterBecMasterTable()">
+              <option value="ALL" data-i18n="all_platforms_short">Todas las Plataformas</option>
+              <option value="PP-Ayatsil-A">PP-Ayatsil-A</option>
+              <option value="PP-Ayatsil-B">PP-Ayatsil-B</option>
+              <option value="PP-Ayatsil-C">PP-Ayatsil-C</option>
+              <option value="PP-Ayatsil-D">PP-Ayatsil-D</option>
+              <option value="PP-Ayatsil-E">PP-Ayatsil-E</option>
+            </select>
+            <input type="text" id="searchBecMasterWell" class="filter-input" placeholder="Buscar Pozo o Marca..." data-i18n-placeholder="search_well_brand" oninput="App.filterBecMasterTable()" style="width: 180px;">
+            <button class="filter-select" onclick="App.exportTableToCSV('tableBecMasterWells', 'Inventario_Bombas_BEC_Ayatsil.csv')"><i class="ri-download-line"></i> <span data-i18n="btn_export_csv">Exportar CSV</span></button>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="tech-table" id="tableBecMasterWells">
+            <thead>
+              <tr>
+                <th data-i18n="th_well_id_name">Identificación del Pozo (Nombre)</th>
+                <th data-i18n="th_platform_discharge">Plataforma donde Descarga</th>
+                <th class="num" data-i18n="th_total_depth">Profundidad Total</th>
+                <th data-i18n="th_installed_pump_brand">Marca de Bomba Instalada</th>
+                <th data-i18n="th_pump_tech_specs">Características Técnicas de la Bomba BEC</th>
+              </tr>
+            </thead>
+            <tbody id="tableBecMasterWellsBody">
+              <!-- Dynamically populated by App.renderBecMasterTable() -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5b. MODULE: ESP (BEC) RELIABILITY & MAINTAINABILITY (rendered by js/reliability.js) -->
+    <section class="module-section" id="module-reliability">
+      <div class="module-header">
+        <div>
+          <h2 data-i18n="rel_title">Confiabilidad & Mantenibilidad de Sistemas BEC</h2>
+          <div class="module-subtitle" data-i18n="rel_subtitle">Causas de falla, KPI de confiabilidad (λ, MTBF, Weibull), tiempos de reparación (MTTR, P50/P90), producción diferida y oportunidades de mejora priorizadas.</div>
+        </div>
+      </div>
+      <div id="reliabilityRoot"></div>
+    </section>
+
+    <!-- 2. MODULE: WELL PRODUCTION -->
+    <section class="module-section" id="module-production">
+      <div class="module-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+        <div>
+          <h2 data-i18n="production_title">Producción por Pozo & Análisis Histórico de Declinación</h2>
+          <div class="module-subtitle" data-i18n="production_subtitle">Visualización interactiva del histórico por Campo, por Plataforma y por Pozo Individual con conmutación de escala.</div>
+        </div>
+        <div>
+          <button id="btnDownloadForecastCSV" style="cursor: pointer; background: #00687b; color: #ffffff; font-weight: 600; padding: 10px 18px; border-radius: 8px; border: none; display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; box-shadow: 0 3px 8px rgba(0, 104, 123, 0.25); transition: background 0.2s;" onclick="App.downloadWellProductionForecastCSV()" onmouseover="this.style.background='#004f5d'" onmouseout="this.style.background='#00687b'">
+            <i class="ri-file-download-line" style="font-size: 18px;"></i> <span data-i18n="btn_download_decline_csv">Descargar Histórico y Pronóstico por Pozo (CSV)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive Decline Chart Panel -->
+      <div class="panel-card" style="margin-bottom: 24px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--color-surface-container-high); padding-bottom: 10px;">
+          <div style="display: flex; gap: 6px;">
+            <button class="nav-tab-btn active" id="btnLevelField" onclick="App.selectDeclineLevel('field')" data-i18n="btn_level_field"><i class="ri-global-line"></i> <span data-i18n-text>Campo Total</span></button>
+            <button class="nav-tab-btn" id="btnLevelPlatform" onclick="App.selectDeclineLevel('platform')" data-i18n="btn_level_platform"><i class="ri-building-line"></i> <span data-i18n-text>Por Plataforma</span></button>
+            <button class="nav-tab-btn" id="btnLevelWell" onclick="App.selectDeclineLevel('well')" data-i18n="btn_level_well"><i class="ri-drop-line"></i> <span data-i18n-text>Por Pozo Individual</span></button>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <div id="containerPlatformSelect" style="display: none;">
+              <select id="selectDeclinePlatform" class="filter-select" onchange="App.onDeclinePlatformChange()">
+                <option value="PP-Ayatsil-A">PP-Ayatsil-A</option>
+                <option value="PP-Ayatsil-B">PP-Ayatsil-B</option>
+                <option value="PP-Ayatsil-C">PP-Ayatsil-C</option>
+                <option value="PP-Ayatsil-D">PP-Ayatsil-D</option>
+                <option value="PP-Ayatsil-E">PP-Ayatsil-E</option>
+              </select>
+            </div>
+
+            <div id="containerWellSelect" style="display: none;">
+              <select id="selectDeclineWell" class="filter-select" onchange="App.onDeclineWellChange()">
+                <!-- Populated dynamically -->
+              </select>
+            </div>
+
+            <button class="filter-select" id="btnToggleLogScale" style="cursor: pointer; background: var(--color-primary); color: #ffffff; font-weight: 600;" onclick="App.toggleDeclineScale()">
+              <i class="ri-line-chart-line"></i> <span id="spanDeclineScaleText" data-i18n="btn_scale_linear">Escala: Lineal</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="chart-container" style="height: 380px;">
+          <canvas id="chartWellDeclineInteractive"></canvas>
+        </div>
+      </div>
+
+      <!-- Filter Bar for Well Database -->
+      <div class="filter-bar" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+        <div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: center;">
+          <div class="filter-group">
+            <label class="filter-label" for="filterPlatform" data-i18n="lbl_filter_platform">Filtrar Tabla por Plataforma:</label>
+            <select id="filterPlatform" class="filter-select">
+              <option value="ALL">Todas las Plataformas (A, B, C, D, E)</option>
+              <option value="PP-Ayatsil-A">PP-Ayatsil-A</option>
+              <option value="PP-Ayatsil-B">PP-Ayatsil-B</option>
+              <option value="PP-Ayatsil-C">PP-Ayatsil-C</option>
+              <option value="PP-Ayatsil-D">PP-Ayatsil-D</option>
+              <option value="PP-Ayatsil-E">PP-Ayatsil-E</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-label" for="searchWell" data-i18n="lbl_search_well">Buscar Pozo:</label>
+            <input type="text" id="searchWell" class="filter-input" placeholder="Ej: A-452, T-121, A-155..." data-i18n-placeholder="placeholder_search_well">
+          </div>
+        </div>
+
+        <div>
+          <button style="cursor: pointer; background: #001529; color: #ffffff; font-weight: 600; padding: 8px 14px; border-radius: 6px; border: none; display: inline-flex; align-items: center; gap: 6px; font-size: 13px;" onclick="App.downloadWellProductionForecastCSV()">
+            <i class="ri-file-excel-2-line" style="color: #36b37e; font-size: 16px;"></i> <span data-i18n="btn_export_table_csv">Exportar Histórico y Pronóstico (CSV)</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-title">
+          <span><i class="ri-table-line"></i> <span data-i18n="table_well_db_title">Base de Datos Operativa de Pozos</span></span>
+          <span style="font-family: var(--font-mono); font-size: 11px; color: var(--color-secondary);" data-i18n="table_well_db_hint">Haz clic en cualquier pozo para graficar su curva de declinación</span>
+        </div>
+        <div class="table-responsive">
+          <table class="tech-table" id="wellsTable">
+            <thead>
+              <tr>
+                <th>Pozo</th>
+                <th data-i18n="th_platform">Plataforma</th>
+                <th data-i18n="th_status">Estado</th>
+                <th>Tipo</th>
+                <th class="num">Qo (bpd)</th>
+                <th class="num">Qw (bpd)</th>
+                <th class="num">Water Cut (%)</th>
+                <th class="num">RGA (m³/m³)</th>
+                <th class="num">°API</th>
+                <th class="num">Freq BEC (Hz)</th>
+                <th style="text-align: center;">Punto Inyección CLM</th>
+              </tr>
+            </thead>
+            <tbody id="wellsTableBody">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. MODULE: SURFACE FACILITIES -->
+    <section class="module-section" id="module-facilities">
+      <div class="module-header">
+        <div>
+          <h2 data-i18n="facilities_title">Instalaciones de Superficie & Fichas Técnicas de Proceso</h2>
+          <div class="module-subtitle" data-i18n="facilities_subtitle">Fichas técnicas detalladas por instalación, diagramas de bloques de flujo (PFD) y catálogo completo de equipos.</div>
+        </div>
+      </div>
+
+      <!-- Installation Selector Bar -->
+      <div class="filter-bar" style="margin-bottom: 20px;">
+        <span class="filter-label"><i class="ri-building-line"></i> Seleccionar Instalación:</span>
+        <div id="facilitySelectorContainer" style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <!-- Dynamically Rendered -->
+        </div>
+      </div>
+
+      <!-- Facility Detailed Content Container -->
+      <div id="facilityDetailsContent">
+        <!-- Dynamically Rendered by FacilitiesRenderer -->
+      </div>
+    </section>
+
+    <!-- MAP MODULE -->
+    <section class="module-section" id="module-map">
+      <div class="module-header">
+        <div>
+          <h2 data-i18n="map_title">Mapa Interactivo GIS: Polígono A-0032-2M y Ubicación de Pozos</h2>
+          <div class="module-subtitle" data-i18n="map_subtitle">Ubicación exacta de los 36 vértices del polígono oficial del Campo Ayatsil, plataformas octápoda, pozos e infraestructura submarina.</div>
+        </div>
+      </div>
+
+      <div class="panel-card" style="margin-bottom: 20px;">
+        <div class="panel-title" style="flex-wrap: wrap; gap: 10px;">
+          <span><i class="ri-map-2-line"></i> <span data-i18n="map_card_title">Polígono Oficial y Distribución Geográfica de Pozos</span></span>
+          <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+            <div style="display: flex; gap: 12px; font-size: 12px;">
+              <span><strong style="color: #001529;">⬛ Plataformas</strong></span>
+              <span><strong style="color: #36b37e;">🟢 Productor BEC</strong></span>
+              <span><strong style="color: #1a73e8;">🔵 Inyector Agua</strong></span>
+              <span><strong style="color: #f59e0b;">🟡 Cerrado c/Pos</strong></span>
+              <span><strong style="color: #00b8d9;">🔷 Límite Polígonos (36 Vértices)</strong></span>
+            </div>
+            <button class="filter-select" onclick="AyatsilMap.fitFieldBounds()" style="cursor: pointer; display: flex; align-items: center; gap: 4px; padding: 4px 10px; font-weight: 600; font-size: 12px; background: rgba(0, 104, 123, 0.1); border-color: #00687b; color: #00687b;" title="Centrar y ajustar vista a todo el Campo Ayatsil">
+              <i class="ri-focus-3-line"></i> <span data-i18n="btn_recenter_map">Centrar en Campo Ayatsil</span>
+            </button>
+          </div>
+        </div>
+        <div id="mapAyatsil" style="height: 600px; width: 100%; border-radius: 4px; border: 1px solid var(--color-outline-variant);"></div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-title">
+          <span><i class="ri-grid-line"></i> Coordenadas Oficiales: Vértices del Polígono Asignación A-0032-2M (Tabla 1.3.1.1)</span>
+          <button class="filter-select" onclick="App.exportTableToCSV('polygonVerticesTable', 'Ayatsil_Vertice_Poligono.csv')"><i class="ri-download-line"></i> Exportar Vértices</button>
+        </div>
+        <div class="table-responsive">
+          <table class="tech-table" id="polygonVerticesTable">
+            <thead>
+              <tr>
+                <th style="text-align: center;">Vértice</th>
+                <th class="num">Latitud Norte (DMS)</th>
+                <th class="num">Longitud Oeste (DMS)</th>
+                <th class="num">Latitud Decimal (°N)</th>
+                <th class="num">Longitud Decimal (°W)</th>
+              </tr>
+            </thead>
+            <tbody id="polygonVerticesTableBody">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MODULE: GEOSCIENCES -->
+    <section class="module-section" id="module-geosciences">
+      <div class="module-header">
+        <div>
+          <h2 data-i18n="geosciences_title">Geociencias & Caracterización Estática</h2>
+          <div class="module-subtitle" data-i18n="geosciences_subtitle">Modelo geológico BKS, distribución de STOOIP, sísmica 4D e inventario de núcleos.</div>
+        </div>
+      </div>
+
+      <div class="grid-2col">
+        <div class="panel-card">
+          <div class="panel-title">
+            <span data-i18n="geo_card_stooip_title"><i class="ri-bar-chart-grouped-line"></i> Estimación de STOOIP por Escenario</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="chartReservesDist"></canvas>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-title">
+            <span data-i18n="geo_card_seismic_title"><i class="ri-compass-3-line"></i> Atributos Sísmicos & Monitoreo 4D</span>
+          </div>
+          <div style="font-size: 13px; line-height: 1.6; color: var(--color-on-surface-variant);">
+            <p style="margin-bottom: 12px;"><strong data-i18n="geo_waz_campaign">Campaña Sísmica WAZ 3D:</strong> <span data-i18n="geo_seismic_text">El modelo estructural del campo Ayatsil se soporta en el reprocesamiento sísmico 3D WAZ y la integración con la sísmica 4D regional.</span></p>
+            <ul style="padding-left: 20px; margin-bottom: 16px;">
+              <li><strong data-i18n="geo_porosity_label">Porosidad Promedio:</strong> <span data-i18n="geo_porosity_val">11.4% (Secundaria por vúgulos y microfracturas en calizas).</span></li>
+              <li><strong data-i18n="geo_perm_label">Permeabilidad Media:</strong> <span data-i18n="geo_perm_val">250 a 850 mD (Alta conectividad en brechas).</span></li>
+              <li><strong data-i18n="geo_net_pay_label">Espesor Neto Útil:</strong> <span data-i18n="geo_net_pay_val">Promedio de 145 m con porosidades de 11.4% y Sw inicial de 22.5%.</span></li>
+            </ul>
+            <div style="background: var(--color-surface-container-low); padding: 12px; border-left: 3px solid var(--color-secondary-container);">
+              <strong data-i18n="geo_core_inventory_label">Inventario de Muestras de Núcleo:</strong> <span data-i18n="geo_core_inventory_val">48 núcleos recuperados, 312 tapones petrofísicos y 1,240 muestras de canal consolidadas en pozos representativos Ayatsil-1, Ayatsil-127 y Ayatsil-DL1.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MODULE: RESERVOIR & PVT -->
+    <section class="module-section" id="module-reservoir">
+      <div class="module-header">
+        <div>
+          <h2 data-i18n="reservoir_title">Ingeniería de Yacimientos & Caracterización PVT</h2>
+          <div class="module-subtitle" data-i18n="reservoir_subtitle">Propiedades termodinámicas de los fluidos, envolvente de fases y comportamiento de viscosidad.</div>
+        </div>
+      </div>
+
+      <div class="grid-2col">
+        <div class="panel-card">
+          <div class="panel-title">
+            <span><i class="ri-shape-line"></i> Envolvente de Fases PVT (Pozo Ayatsil-DL1)</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="chartPvtEnvelope"></canvas>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-title">
+            <span><i class="ri-water-percent-line"></i> Comportamiento Viscosidad vs Presión</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="chartPvtViscosity"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-title">
+          <span><i class="ri-flask-line"></i> Tabla Comparativa de Muestras PVT Representativas</span>
+        </div>
+        <div class="table-responsive">
+          <table class="tech-table">
+            <thead>
+              <tr>
+                <th data-i18n="res_th_sample_well">Muestra / Pozo</th>
+                <th class="num">Presión de Burbuja P<sub>b</sub> (kg/cm²)</th>
+                <th class="num">RGA de Liberación (m³/m³)</th>
+                <th class="num">Viscosidad a P<sub>b</sub> (cP)</th>
+                <th class="num">Temperatura (°C)</th>
+                <th data-i18n="res_th_lab_validator">Laboratorio / Validador</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-weight: 700;">Ayatsil-DL1</td>
+                <td class="num">55.10</td>
+                <td class="num">21.70</td>
+                <td class="num">41.80</td>
+                <td class="num">112</td>
+                <td>Schlumberger Reservoir Lab</td>
+              </tr>
+              <tr>
+                <td style="font-weight: 700;">Ayatsil-127</td>
+                <td class="num">21.87</td>
+                <td class="num">4.03</td>
+                <td class="num">544.00</td>
+                <td class="num">108</td>
+                <td>PEMEX IMP Analysis</td>
+              </tr>
+              <tr>
+                <td style="font-weight: 700;">Ayatsil-1</td>
+                <td class="num">25.60</td>
+                <td class="num">5.50</td>
+                <td class="num">215.00</td>
+                <td class="num">110</td>
+                <td>Schlumberger Reservoir Lab</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. MODULE: WELL INTERVENTIONS -->
+    <section class="module-section" id="module-interventions">
+      <div class="module-header">
+        <div>
+          <h2 data-i18n="interventions_title">Intervención a Pozos & Estado de Integridad</h2>
+          <div class="module-subtitle" data-i18n="interventions_subtitle">Historial de reparaciones mayores/menores y programa de mantenimiento preventivo.</div>
+        </div>
+      </div>
+
+      <div class="grid-3col">
+        <div class="panel-card">
+          <div class="panel-title"><span>Pozos en Estado Óptimo</span></div>
+          <div style="font-size: 36px; font-weight: 800; color: #137333;">63</div>
+          <div style="font-family: var(--font-mono); font-size: 11px; color: #74777e;"><div style="font-size: 12px; color: var(--color-secondary); margin-top: 4px;" data-i18n="int_optimal_sub">Operando sin anomalías térmicas o eléctricas</div></div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-title"><span>Pozos en Monitoreo Preventivo</span></div>
+          <div style="font-size: 36px; font-weight: 800; color: #b06000;">8</div>
+          <div style="font-family: var(--font-mono); font-size: 11px; color: #74777e;"><div style="font-size: 12px; color: var(--color-secondary); margin-top: 4px;" data-i18n="int_monitoring_sub">Supervisión de corriente BEC y tendencia de corte de agua</div></div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-title"><span>Pozos Críticos / Reparación</span></div>
+          <div style="font-size: 36px; font-weight: 800; color: #c5221f;">2</div>
+          <div style="font-family: var(--font-mono); font-size: 11px; color: #74777e;"><div style="font-size: 12px; color: var(--color-secondary); margin-top: 4px;" data-i18n="int_critical_sub">Intervención RME programada 3Q-2026</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. MODULE: REGULATORY & CNH -->
+    <section class="module-section" id="module-regulatory">
+      <div class="module-header">
+        <div>
+          <h2 data-i18n="regulatory_title">Cumplimiento Regulatorio & Cronograma CNH</h2>
+          <div class="module-subtitle" data-i18n="regulatory_subtitle">Hitos oficiales del Plan de Explotación (PEC Ayatsil-Tekel Etapas 4-5) y títulos de asignación.</div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-title">
+          <span data-i18n="reg_timeline_title"><i class="ri-history-line"></i> Línea de Tiempo del Proyecto Campo Ayatsil</span>
+        </div>
+        <div class="timeline-list" id="regulatoryTimeline">
+          <div class="timeline-item">
+            <div class="timeline-date">2007</div>
+            <div class="timeline-title"><strong data-i18n="reg_t1_title">Descubrimiento del Campo Ayatsil</strong></div>
+            <div class="timeline-desc"><div style="font-size: 12px; color: var(--color-on-surface-variant); margin-top: 2px;" data-i18n="reg_t1_desc">Perforación exitosa del pozo descubridor Ayatsil-1 confirmando hidrocarburos en brechas BKS.</div></div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">2015</div>
+            <div class="timeline-title"><strong data-i18n="reg_t2_title">Aprobación Plan de Explotación CNH</strong></div>
+            <div class="timeline-desc"><div style="font-size: 12px; color: var(--color-on-surface-variant); margin-top: 2px;" data-i18n="reg_t2_desc">CNH otorga título de asignación A-0032-2M y aprueba el Plan de Desarrollo Inicial con 4 plataformas.</div></div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">2021</div>
+            <div class="timeline-title"><strong data-i18n="reg_t3_title">Dictamen Favorable PEC Ayatsil-Tekel</strong></div>
+            <div class="timeline-desc"><div style="font-size: 12px; color: var(--color-on-surface-variant); margin-top: 2px;" data-i18n="reg_t3_desc">Aprobación formal de las Etapas 4 y 5 para optimización de recuperación primaria.</div></div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">2025</div>
+            <div class="timeline-title"><strong data-i18n="reg_t4_title">Certificación Oficial de Reservas 2P</strong></div>
+            <div class="timeline-desc"><div style="font-size: 12px; color: var(--color-on-surface-variant); margin-top: 2px;" data-i18n="reg_t4_desc">Certificación auditada de 928.1 MMbbl de reservas 2P baseline al 1 de enero de 2026.</div></div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">2026+</div>
+            <div class="timeline-title">Integración Plataforma Ayatsil-E & Proyecto EOR</div>
+            <div class="timeline-desc"><div style="font-size: 12px; color: var(--color-on-surface-variant); margin-top: 2px;" data-i18n="reg_t5_desc">Fase ejecutiva de inyección de agua de mar tratada (175 Mbd) y reasignación de 6 pozos a Ayatsil-E.</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. MODULE: COMMERCIAL & ECONOMIC -->
+    <section class="module-section" id="module-commercial">
+      <div class="module-header">
+        <div>
+          <h2 data-i18n="commercial_title">Información Comercial, Económica y Fiscal</h2>
+          <div class="module-subtitle" data-i18n="commercial_subtitle">Estructura Capex/Opex, valoración de reservas 2P y diferencial de precio del crudo pesado.</div>
+        </div>
+      </div>
+
+      <div class="grid-2col">
+        <div class="panel-card">
+          <div class="panel-title">
+            <span data-i18n="com_card_kpi_title"><i class="ri-money-dollar-circle-line"></i> Indicadores Económicos Clave</span>
+          </div>
+          <table class="tech-table">
+            <tr><th data-i18n="com_th_npv">Valor Presente Neto Reservas 2P</th><td class="num">$14,500 MMUSD</td></tr>
+            <tr><th data-i18n="com_th_capex">Capex Programado 2026</th><td class="num">$340 MMUSD</td></tr>
+            <tr><th data-i18n="com_th_opex">Costo Operativo Promedio (Opex)</th><td class="num">$14.50 USD/bbl</td></tr>
+            <tr><th data-i18n="com_th_diff">Diferencial de Precio Crudo Pesado</th><td class="num">-$6.20 USD vs Maya</td></tr>
+            <tr><th data-i18n="com_th_fiscal">Régimen Fiscal</th><td class="num">Asignación PEMEX (Derecho DSN)</td></tr>
+          </table>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-title">
+            <span data-i18n="com_card_capex_title"><i class="ri-pie-chart-line"></i> Desglose Capex 2026</span>
+          </div>
+          <div style="padding: 10px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 6px;"><span data-i18n="com_capex_drilling">Perforación y Pozos</span><strong class="num">45% ($153 MUSD)</strong></div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 6px;"><span data-i18n="com_capex_eor">Infraestructura EOR Agua</span><strong class="num">30% ($102 MUSD)</strong></div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 6px;"><span data-i18n="com_capex_platform_e">Instalaciones Plataforma E</span><strong class="num">15% ($51 MUSD)</strong></div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 6px;"><span data-i18n="com_capex_hsse">Mantenimiento y SSPA</span><strong class="num">10% ($34 MUSD)</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. MODULE: SAFETY (SSPA) -->
+    <section class="module-section" id="module-safety">
+      <div class="module-header">
+        <div>
+          <h2 data-i18n="safety_title">Seguridad, Salud y Protección Ambiental (SSPA)</h2>
+          <div class="module-subtitle" data-i18n="safety_subtitle">Indicadores de seguridad industrial, cultura SSPA y sustentabilidad ambiental.</div>
+        </div>
+      </div>
+
+      <div class="grid-3col">
+        <div class="panel-card">
+          <div class="panel-title"><span>Índice de Frecuencia TRIFR</span></div>
+          <div style="font-size: 36px; font-weight: 800; color: #001529;">0.42</div>
+          <div style="font-family: var(--font-mono); font-size: 11px; color: #74777e;"><div class="kpi-subtext" data-i18n="saf_trifr_sub">Por millón de horas hombre laboradas</div></div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-title"><span>Días Sin Accidentes Incapacitantes</span></div>
+          <div style="font-size: 36px; font-weight: 800; color: #137333;">1,240</div>
+          <div style="font-family: var(--font-mono); font-size: 11px; color: #74777e;"><div class="kpi-subtext" data-i18n="saf_days_sub">Récord operativo plataformas Ayatsil</div></div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-title"><span>Eventos Ambientales Derrames</span></div>
+          <div style="font-size: 36px; font-weight: 800; color: #137333;">0</div>
+          <div style="font-family: var(--font-mono); font-size: 11px; color: #74777e;"><div class="kpi-subtext" data-i18n="saf_env_sub">Cumplimiento norma ASEA / SEMARNAT</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. MODULE: EOR (ENHANCED OIL RECOVERY) -->
+    <section class="module-section" id="module-eor">
+      <div class="module-header">
+        <div>
+          <h2 data-i18n="eor_title">Recuperación Mejorada (EOR) - Inyección de Agua</h2>
+          <div class="module-subtitle" data-i18n="eor_subtitle">Proyecto de inyección de agua de mar tratada para soporte de presión del yacimiento BKS.</div>
+        </div>
+      </div>
+
+      <div class="grid-2col">
+        <div class="panel-card">
+          <div class="panel-title">
+            <span><i class="ri-water-percent-line"></i> Perfil de Inyección Q<sub>wi</sub> vs Producción Aceite</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="chartEorProfile"></canvas>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-title">
+            <span><i class="ri-water-flash-line"></i> ESPECIFICACIONES TÉCNICAS PROYECTO EOR</span>
+          </div>
+          <table class="tech-table">
+            <tr><th data-i18n="eor_th_target_rate">Gasto Inyección Máximo Target</th><td class="num">175.0 Mbd</td></tr>
+            <tr><th data-i18n="eor_th_current_rate">Gasto Inyección Actual (Fase I)</th><td class="num">45.0 Mbd</td></tr>
+            <tr><th data-i18n="eor_th_active_injectors">Pozos Inyectores Activos</th><td class="num">5 Pozos (Flanco Sur Aquífero)</td></tr>
+            <tr><th data-i18n="eor_th_key_injector">Pozo Clave Inyector</th><td class="num">A-205</td></tr>
+            <tr><th data-i18n="eor_th_vrr">Factor de Reemplazo de Volúmenes (VRR)</th><td class="num">1.05 Target</td></tr>
+            <tr><th>Gasto de Inyección Objetivo</th><td class="num">175 Mbd (Agua de Mar Trata)</td></tr>
+            <tr><th data-i18n="eor_th_water_quality">Calidad de Agua Inyectada</th><td class="num">Filtración &lt; 2 µm, Desoxigenada &lt; 20 ppb</td></tr>
+            <tr><th data-i18n="eor_th_total_injectors">Número de Pozos Inyectores</th><td class="num">12 Pozos (Completación Submarina / Plataforma E)</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. MODULE: FORECAST 2027-2062 (SUITE DE PRONÓSTICO INTEGRADA) -->
+    
+
+  </main>
+
+  <!-- Well Detail Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 id="modalTitle">Ficha Técnica Integrada</h3>
+        <button class="modal-close-btn" id="modalCloseBtn">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <!-- Content rendered dynamically via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <p>AYATSIL VIEWER v2.5 &bull; Suite de Pronósticos & Extracción &bull; Activo Ku-Maloob-Zaap &bull; Pemex & Sierra Madre Compañía</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/bec_analytics.js"></script>
+  <script src="js/facilities_data.js"></script>
+  <script src="js/facilities_render.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/forecast_data.js"></script>
+  <script src="js/forecast_engine.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/reliability_data.js"></script>
+  <script src="js/reliability.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
