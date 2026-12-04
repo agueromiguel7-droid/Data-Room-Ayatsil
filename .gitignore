@@ -1,0 +1,22 @@
+# Python / entorno local
+__pycache__/
+*.py[cod]
+*.tmp
+.venv/
+venv/
+.env
+
+# Secretos locales de Streamlit (NUNCA subir a GitHub)
+.streamlit/secrets.toml
+
+# Archivos pesados, duplicados o documentación interna innecesaria para Streamlit Cloud
+Ayatsil_Viewer_Standalone.html
+Ayatsil_Viewer_Master.html
+Ayatsil_Viewer_Master.zip
+Pronostico_Ayatsil_2027_2062_Master.html
+wells_data.json
+mi_logo2.png
+DESIGN.md
+*.docx
+doc_images/
+doc_images_en/
